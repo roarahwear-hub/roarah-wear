@@ -74,32 +74,119 @@
 <footer><div class="wrap">© <span id="year"></span> ROARAH WEAR · SIMPLE LOOKS. BIGGER STORIES.</div></footer>
 <script>
   // Setup: paste your deployed Google Apps Script Web App URL here.
-  const API_URL = "https://script.google.com/macros/s/AKfycbwGNVIhgzDF_DI4ynwBr00lVemNpMZHVjy-RDwSvtN4Bkgqf_nfqAkOdKhBAH4Z19Zw/exec";
+  
+
+const API_URL = "https://script.google.com/macros/s/AKfycbwGNVIhgzDF_DI4ynwBr00lVemNpMZHVjy-RDwSvtN4Bkgqf_nfqAkOdKhBAH4Z19Zw/exec";
+
   let products = [];
   const productGrid = document.getElementById("products");
   const productSelect = document.getElementById("product");
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  function renderProducts(items){
-    products = items || [];
-    productGrid.innerHTML = "";
-    productSelect.innerHTML = '<option value="">প্রোডাক্ট নির্বাচন করুন</option>';
-    if(!products.length){
-      productGrid.innerHTML = '<div class="empty">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।<br>Google Sheets-এর Products ট্যাবে ছবি, নাম ও দাম যোগ করলে এখানে দেখা যাবে।</div>';
-      return;
-    }
-    products.forEach((p,i)=>{
-      const option=document.createElement("option"); option.value=p.name; option.textContent=p.name+" — ৳"+p.price; productSelect.appendChild(option);
-      const card=document.createElement("article"); card.className="product";
-      const img=document.createElement("img"); img.src=p.image || ""; img.alt=p.name; img.onerror=()=>{img.style.display="none"};
-      const info=document.createElement("div"); info.className="product-info";
-      const name=document.createElement("div"); name.className="product-name"; name.textContent=p.name;
-      const price=document.createElement("div"); price.className="price"; price.textContent="৳"+p.price;
-      const desc=document.createElement("div"); desc.className="muted"; desc.textContent=p.description || "ROARAH WEAR";
-      const btn=document.createElement("button"); btn.className="btn"; btn.textContent="ORDER NOW"; btn.onclick=()=>{productSelect.value=p.name;document.getElementById("order").scrollIntoView({behavior:"smooth"});};
-      info.append(name,price,desc,btn); card.append(img,info); productGrid.appendChild(card);
-    });
+  
+function renderProducts(items) {
+  products = items || [];
+  productGrid.innerHTML = "";
+  productSelect.innerHTML =
+    '<option value="">প্রোডাক্ট নির্বাচন করুন</option>';
+
+  if (!products.length) {
+    productGrid.innerHTML =
+      '<div class="empty">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</div>';
+    return;
   }
+
+  // একই নামের প্রোডাক্ট এক কার্ডে Group করা
+  const grouped = {};
+
+  products.forEach(p => {
+    if (!grouped[p.name]) grouped[p.name] = [];
+    grouped[p.name].push(p);
+  });
+
+  Object.keys(grouped).forEach(name => {
+    const variants = grouped[name];
+
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name + " — ৳" + variants[0].price;
+    productSelect.appendChild(option);
+
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.alt = name;
+
+    function showImage(url) {
+      if (!url) {
+        img.style.display = "none";
+        return;
+      }
+
+      const match = url.match(/\/file\/d\/([^/]+)/) ||
+                    url.match(/[?&]id=([^&]+)/);
+
+      img.src = match
+        ? "https://drive.google.com/uc?export=view&id=" + match[1]
+        : url;
+
+      img.style.display = "block";
+    }
+
+    showImage(variants[0].image);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const title = document.createElement("div");
+    title.className = "product-name";
+    title.textContent = name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = "৳" + variants[0].price;
+
+    const colourLabel = document.createElement("label");
+    colourLabel.textContent = "Colour নির্বাচন করুন";
+
+    const colourSelect = document.createElement("select");
+
+    variants.forEach((v, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = v.colour || "Default";
+      colourSelect.appendChild(opt);
+    });
+
+    colourSelect.addEventListener("change", () => {
+      const selected = variants[Number(colourSelect.value)];
+      showImage(selected.image);
+    });
+
+    const desc = document.createElement("div");
+    desc.className = "muted";
+    desc.textContent = variants[0].description || "ROARAH WEAR";
+
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.textContent = "ORDER NOW";
+
+    btn.onclick = () => {
+      productSelect.value = name;
+      document.getElementById("order").scrollIntoView({
+        behavior: "smooth"
+      });
+    };
+
+    info.append(
+      title, price, colourLabel, colourSelect, desc, btn
+    );
+
+    card.append(img, info);
+    productGrid.appendChild(card);
+  });
+}
 
   async function loadProducts(){
     if(API_URL.startsWith("PASTE_")) { renderProducts([]); return; }
