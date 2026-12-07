@@ -103,7 +103,12 @@
 
   async function loadProducts(){
     if(API_URL.startsWith("PASTE_")) { renderProducts([]); return; }
-    try { console.log("API STATUS:", res.status); const data=await res.json(); renderProducts(Array.isArray(data) ? data : (data.products || [])); }
+    try {
+  const res = await fetch(API_URL);
+  console.log("API STATUS:", res.status);
+  const data = await res.json();
+  renderProducts(Array.isArray(data) ? data : (data.products || []));
+  }
     catch(e){ productGrid.innerHTML='<div class="empty">প্রোডাক্ট লোড করা যায়নি। পরে আবার চেষ্টা করুন।</div>'; }
   }
 
