@@ -5,136 +5,443 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F0E6">
   <title>ROARAH WEAR | Simple Looks. Bigger Stories.</title>
-  <meta name="description" content="ROARAH WEAR — তোমার স্টাইল, তোমার পরিচয়। Shop men's fashion with Cash on Delivery.">
+  <meta name="description" content="ROARAH WEAR — Simple Looks. Bigger Stories. Shop everyday fashion with Cash on Delivery.">
   <style>
-    :root{--cream:#F5F0E6;--cream2:#EAE1D2;--ink:#263A30;--muted:#777064;--white:#fffdf8;--line:#ded5c7}
-    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}
-    header{position:sticky;top:0;background:rgba(245,240,230,.96);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
-    .nav{height:70px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:900;letter-spacing:3px;font-size:20px}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}
-    .navlinks{display:flex;gap:22px;font-size:13px}.navlinks a:hover{text-decoration:underline}
-    .hero{padding:62px 0 54px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
-    .eyebrow{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:bold}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-2px;margin:16px 0}
-    .hero p{color:var(--muted);line-height:1.8;max-width:440px}.btn{display:inline-block;border:0;background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:2px;font-weight:bold;cursor:pointer}
-    .hero-art{min-height:350px;background:linear-gradient(140deg,#d9cbb6,#eee5d7 55%,#cbbba4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-    .hero-art:before{content:"";width:210px;height:270px;border-radius:48% 48% 10% 10%;background:#34483d;position:absolute;transform:rotate(-8deg);box-shadow:35px 20px 0 #a88f75}
-    .hero-art:after{content:"ROARAH";position:absolute;bottom:22px;right:22px;font-size:12px;letter-spacing:5px;color:#fffdf8}
-    section{padding:36px 0 58px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.section-head h2{font-size:28px;margin:0;letter-spacing:1px}.section-head span{font-size:12px;color:var(--muted)}
-    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:var(--white);border:1px solid var(--line)}
-    .product img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream2);display:block}.product-info{padding:15px}.product-name{font-weight:bold;margin-bottom:7px}.price{font-weight:bold}.muted{font-size:12px;color:var(--muted)}
-    .product button{width:100%;margin-top:13px}.empty{grid-column:1/-1;text-align:center;padding:36px;border:1px dashed #bdb19f;color:var(--muted);line-height:1.8}
-    .order-area{background:var(--cream2);padding:45px 0}.order-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}.order-copy h2{font-size:30px;margin:0 0 12px}.order-copy p{line-height:1.8;color:var(--muted)}
-    form{background:var(--white);padding:22px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    label{font-size:12px;font-weight:bold;display:block;margin-bottom:6px}.field{min-width:0}.field.full{grid-column:1/-1}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);font:inherit;border-radius:2px}textarea{min-height:80px;resize:vertical}
-    form button{grid-column:1/-1}.notice{font-size:11px;color:var(--muted);line-height:1.6}.status{grid-column:1/-1;font-size:13px;line-height:1.5}
-    footer{padding:30px 0;text-align:center;font-size:12px;color:var(--muted)}.delivery{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #c9bdac;padding:8px 11px;font-size:11px}
-    @media(max-width:700px){.navlinks{gap:12px;font-size:11px}.hero{grid-template-columns:1fr;padding:40px 0}.hero-art{min-height:260px}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product-info{padding:11px}.order-grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.field.full,form button,.status{grid-column:1}.section-head h2{font-size:23px}}
+    :root{
+      --cream:#FFFFFF;--cream-deep:#EDE3D4;--paper:#FFFEFB;
+      --ink:#29231E;--muted:#756B61;--gold:#A77C45;--gold-dark:#806038;
+      --line:#E4D9C9;--success:#287A45;--danger:#B3261E;
+      --shadow:0 12px 35px rgba(55,39,23,.08)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(247,242,233,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .logo{font-size:21px;font-weight:900;letter-spacing:3px;color:var(--ink)}
+    .tag{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+    .navlinks{display:flex;align-items:center;gap:24px;font-size:12px;font-weight:700;letter-spacing:1px}
+    .navlinks a:hover{color:var(--gold-dark)}
+    .hero{padding:48px 0 38px;display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:center}
+    .eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--gold-dark);font-weight:800}
+    .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;letter-spacing:-1.5px;margin:17px 0}
+    .hero p{max-width:430px;color:var(--muted);line-height:1.9;font-size:15px}
+    .hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:13px 21px;border-radius:5px;font-size:12px;font-weight:800;letter-spacing:1px;transition:.2s}
+    .btn:hover{background:var(--gold-dark);border-color:var(--gold-dark);transform:translateY(-1px)}
+    .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+    .hero-art{min-height:390px;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:30px;background:linear-gradient(0deg,rgba(25,20,16,.68),transparent 72%),url("https://drive.google.com/thumbnail?id=1QY7XPbV1o3nTpCFN93UKgue6-fRsBehd&sz=w1600") center 30%/cover no-repeat;box-shadow:var(--shadow)}
+    .hero-brand{position:relative;z-index:1;color:#fff}
+    .hero-brand span{color:#E2C18B;letter-spacing:4px;font-size:11px;font-weight:800}
+    .hero-brand h2{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:10px 0}
+    .hero-brand p{color:#F3E9DB;font-size:13px;letter-spacing:1px;margin:0}
+    .trust-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+    .pill{border:1px solid var(--line);background:rgba(255,254,251,.65);padding:8px 11px;border-radius:30px;font-size:10px;color:var(--muted);font-weight:700}
+    section{padding:44px 0 58px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}
+    .section-head h2{font-size:28px;margin:7px 0 0;letter-spacing:1px}
+    .section-head>span{font-size:11px;color:var(--muted);letter-spacing:1px}
+    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;padding:2px}
+    .product{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .product-image-wrap{position:relative;background:var(--cream-deep);overflow:hidden}
+    .product img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+    .product-info{padding:14px}
+    .product-name{font-size:15px;font-weight:800;margin-bottom:7px}
+    .price{font-size:16px;font-weight:800;color:var(--ink);min-height:22px}
+    .original-price{color:#9B948C;text-decoration:line-through;font-size:12px;font-weight:400;margin-right:7px}
+    .sale-price{color:#9B2525;font-size:17px;font-weight:900}
+    .product-meta{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}
+    .delivery-badge{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 9px;border-radius:30px;background:#EAF5EC;color:#287A45;font-size:10px;font-weight:800}
+    .delivery-badge.standard{background:#F2EBDD;color:#806038}
+    .product-actions{display:grid;grid-template-columns:1fr 42px;gap:8px;margin-top:12px}
+    .product-actions .btn{width:100%;padding:11px 8px;font-size:10px}
+    .wishlist-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:23px;line-height:1}
+    .wishlist-btn.active{color:#D62828;border-color:#E7B8B8}
+    .quick-view-btn{display:block;width:100%;border:0;background:transparent;color:var(--gold-dark);font-size:10px;font-weight:800;letter-spacing:1px;padding:12px 0 0}
+    .colour-slider{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:10px}
+    .colour-arrow{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--ink);font-size:20px;line-height:1}
+    .colour-name{font-size:11px;font-weight:700;color:var(--muted);min-width:45px}
+    .empty{grid-column:1/-1;text-align:center;padding:36px 16px;border:1px dashed #bdb19f;border-radius:10px;color:var(--muted);line-height:1.8}
+    .order-area{background:var(--cream-deep);padding:54px 0}
+    .order-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start}
+    .order-copy h2{font-size:30px;margin:10px 0;color:var(--ink)}
+    .order-copy p{line-height:1.8;color:var(--muted);font-size:14px}
+    .order-benefits{display:grid;gap:10px;margin-top:22px}
+    .order-benefits div{font-size:12px;color:var(--muted)}
+    form{background:var(--paper);padding:23px;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:var(--shadow)}
+    label{font-size:12px;font-weight:800;display:block;margin-bottom:7px;color:var(--ink)}
+    .field{min-width:0}.field.full{grid-column:1/-1}
+    input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;border-radius:5px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+    input::placeholder,textarea::placeholder{color:#999}
+    textarea{min-height:82px;resize:vertical}
+    .order-summary{grid-column:1/-1;background:var(--cream);border:1px solid var(--line);padding:13px;border-radius:7px;font-size:12px;line-height:1.9}
+    .summary-line{display:flex;justify-content:space-between;gap:12px}
+    .summary-total{border-top:1px solid var(--line);margin-top:7px;padding-top:7px;font-size:15px;font-weight:900}
+    form button[type=submit]{grid-column:1/-1;width:100%}
+    .notice{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6}
+    .status{grid-column:1/-1;font-size:13px;line-height:1.5}
+    .success-message,.error-message{font-size:14px;font-weight:700;line-height:1.8;text-align:center;padding:15px;border-radius:8px}
+    .success-message{color:var(--success);background:#EAF5EC}
+    .error-message{color:var(--danger);background:#FCE8E6}
+    footer{padding:30px 0;text-align:center;font-size:11px;color:var(--muted);line-height:1.8}
+    .whatsapp-float{position:fixed;bottom:18px;right:18px;background:#20B95A;color:#fff;padding:12px 17px;border-radius:40px;font-weight:800;font-size:12px;z-index:80;box-shadow:0 4px 16px #0002}
+    .quick-view-modal{display:none;position:fixed;inset:0;background:#0009;z-index:100;justify-content:center;align-items:center;padding:18px}
+    .quick-view-content{background:var(--paper);padding:18px;border-radius:12px;width:100%;max-width:390px;position:relative;text-align:left;max-height:90vh;overflow:auto}
+    .quick-view-content img{width:100%;max-height:55vh;object-fit:contain;background:var(--cream-deep);border-radius:8px}
+    .quick-view-content h2{font-size:20px;margin:14px 0 6px}
+    .quick-view-content p{font-weight:900;margin:0}
+    .quick-details{display:grid;gap:12px;margin-top:18px}
+    .quick-detail{padding:12px;background:var(--cream);border:1px solid var(--line);border-radius:7px}
+    .quick-detail h3{font-size:11px;letter-spacing:1px;color:var(--gold-dark);margin:0 0 6px}
+    .quick-detail div{font-size:13px;line-height:1.7;color:var(--muted);white-space:pre-line}
+    .close-quick-view{position:absolute;top:9px;right:9px;width:35px;height:35px;border-radius:50%;border:0;font-size:24px;background:#fff;color:var(--ink);z-index:2}
+    @media(min-width:760px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.product-info{padding:17px}}
+    @media(max-width:700px){
+      .wrap{width:min(100% - 28px,560px)}
+      .nav{min-height:66px}.logo{font-size:18px}.navlinks{gap:13px;font-size:10px}
+      .hero{grid-template-columns:1fr;padding:34px 0 28px;gap:22px}
+      .hero-art{min-height:300px;padding:22px}
+      .hero p{font-size:14px}
+      section{padding:35px 0 45px}
+      .section-head h2{font-size:22px}.section-head>span{font-size:9px}
+      .products{gap:10px}.product-info{padding:10px}
+      .product-name{font-size:13px}.price{font-size:14px}.sale-price{font-size:15px}
+      .order-grid{grid-template-columns:1fr;gap:18px}
+      .order-copy h2{font-size:25px}
+      form{grid-template-columns:1fr;padding:16px;gap:12px}
+      .field.full,form button[type=submit],.notice,.status,.order-summary{grid-column:1}
+    }
+    @media(max-width:360px){.navlinks{gap:8px}.logo{font-size:16px}.products{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <div><div class="logo">ROARAH WEAR</div><div class="tag">SIMPLE LOOKS. BIGGER STORIES.</div></div>
-  <nav class="navlinks"><a href="#collection">COLLECTION</a><a href="#order">ORDER</a></nav>
-</div></header>
+<header>
+  <div class="wrap nav">
+    <a href="#" aria-label="ROARAH WEAR Home">
+      <div class="logo">ROARAH WEAR</div>
+      <div class="tag">SIMPLE LOOKS. BIGGER STORIES.</div>
+    </a>
+    <nav class="navlinks">
+      <a href="#collection">COLLECTION</a>
+      <a href="#order">ORDER</a>
+    </nav>
+  </div>
+</header>
+
 <main>
   <div class="wrap hero">
-    <div><div class="eyebrow">EVERYDAY STYLE, MADE SIMPLE</div><h1>STYLE THAT<br> SPEAKS.</h1>
-      <p>তোমার স্টাইল, তোমার পরিচয়। প্রতিদিনের পোশাকে যোগ হোক নিজের পছন্দের ছোঁয়া।</p>
-      <a class="btn" href="#collection">EXPLORE COLLECTION</a>
-      <div class="delivery"><span class="pill">CASH ON DELIVERY</span><span class="pill">ঢাকা ৳৭০</span><span class="pill">ঢাকার বাইরে ৳১২০</span></div>
+    <div>
+      <div class="eyebrow">EVERYDAY STYLE, MADE SIMPLE</div>
+      <h1>স্টাইল শুধু পোশাক নয়,<br>স্টাইল আপনার পরিচয়।</h1>
+      <p>নিজের পছন্দে তৈরি হোক প্রতিদিনের নতুন লুক। আপনার প্রতিদিনের স্টাইলের সঙ্গী ROARAH WEAR.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#collection">EXPLORE COLLECTION</a>
+        <a class="btn btn-outline" href="#order">ORDER NOW</a>
+      </div>
+      <div class="trust-row">
+        <span class="pill">CASH ON DELIVERY</span>
+        <span class="pill">ঢাকা ৳৭০</span>
+        <span class="pill">ঢাকার বাইরে ৳১২০</span>
+      </div>
     </div>
-    <div class="hero-art" role="img" aria-label="ROARAH WEAR fashion hero artwork"></div>
+    <div class="hero-art">
+      <div class="hero-brand">
+        <span>ROARAH WEAR</span>
+        <h2>Simple Looks.<br>Bigger Stories.</h2>
+        <p>Find your everyday style.</p>
+      </div>
+    </div>
   </div>
 
   <section class="wrap" id="collection">
-    <div class="section-head"><div><div class="eyebrow">CURATED FOR YOU</div><h2>OUR COLLECTION</h2></div><span>MEN'S COLLECTION</span></div>
+    <div class="section-head">
+      <div><div class="eyebrow">CURATED FOR YOU</div><h2>OUR COLLECTION</h2></div>
+      <span>MEN'S COLLECTION</span>
+    </div>
     <div class="products" id="products"><div class="empty">প্রোডাক্ট লোড হচ্ছে…</div></div>
   </section>
 
-  <div class="order-area" id="order"><div class="wrap order-grid">
-    <div class="order-copy"><div class="eyebrow">PLACE YOUR ORDER</div><h2>YOUR STYLE.<br>YOUR ORDER.</h2>
-      <p>পছন্দের প্রোডাক্ট নির্বাচন করে অর্ডার ফর্ম পূরণ করুন। আমরা আপনার অর্ডারটি Google Sheets-এ সংরক্ষণ করব।</p>
-      <p><b>Payment:</b> Cash on Delivery<br><b>Delivery:</b> ঢাকা ৳৭০ · ঢাকার বাইরে ৳১২০</p>
-    </div>
-    <form id="orderForm">
-      <div class="field full"><label for="product">প্রোডাক্ট</label><select id="product" required><option value="">প্রোডাক্ট নির্বাচন করুন</option></select></div>
-      <div class="field"><label for="size">সাইজ</label><select id="size" required><option value="">সাইজ নির্বাচন</option><option> M </option><option> L </option><option> XL </option><option> XXL </option><option>Free Size</option></select></div>
-      <div class="field"><label for="qty">পরিমাণ</label><input id="qty" type="number" min="1" value="1" required></div>
-      <div class="field"><label for="name">আপনার নাম</label><input id="name" required placeholder="নাম লিখুন"></div>
-      <div class="field"><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" required placeholder="01XXXXXXXXX"></div>
-      <div class="field full"><label for="area">ডেলিভারি এলাকা</label><select id="area" required><option value="">এলাকা নির্বাচন</option><option value="ঢাকা">ঢাকার ভিতরে — ৳৭০</option><option value="ঢাকার বাইরে">ঢাকার বাইরে — ৳১২০</option></select></div>
-      <div class="field full"><label for="address">সম্পূর্ণ ঠিকানা</label><textarea id="address" required placeholder="বাসা/রোড, এলাকা, থানা, জেলা"></textarea></div>
-      <div class="field full"><label for="note">অতিরিক্ত নোট (ঐচ্ছিক)</label><input id="note" placeholder="কোনো নির্দেশনা থাকলে লিখুন"></div>
-      <button class="btn" type="submit">CONFIRM ORDER</button>
-      <div class="notice">অর্ডার সাবমিট করলে আপনার তথ্য অর্ডার প্রসেসিংয়ের জন্য সংরক্ষিত হবে।</div>
-      <div class="status" id="status" aria-live="polite"></div>
-    </form>
-  </div></div>
-</main>
-<footer><div class="wrap">© <span id="year"></span> ROARAH WEAR · SIMPLE LOOKS. BIGGER STORIES.</div></footer>
-<script>
-  // Setup: paste your deployed Google Apps Script Web App URL here.
-  
+  <div class="order-area" id="order">
+    <div class="wrap order-grid">
+      <div class="order-copy">
+        <div class="eyebrow">CASH ON DELIVERY</div>
+        <h2>PLACE YOUR ORDER</h2>
+        <p>আপনার পছন্দের প্রোডাক্টটি নির্বাচন করে অর্ডার সম্পন্ন করুন। অর্ডার পাওয়ার পর প্রয়োজনে আমাদের টিম আপনার সঙ্গে যোগাযোগ করবে।</p>
+        <div class="order-benefits">
+          <div>✓ সহজ অর্ডার প্রক্রিয়া</div>
+          <div>✓ Cash on Delivery</div>
+          <div>✓ Free Delivery প্রযোজ্য প্রোডাক্টে ডেলিভারি চার্জ ৳০</div>
+        </div>
+      </div>
 
+      <form id="orderForm">
+        <div class="field full">
+          <label for="product">প্রোডাক্ট</label>
+          <select id="product" required><option value="">প্রোডাক্ট নির্বাচন করুন</option></select>
+        </div>
+        <div class="field">
+          <label for="colour">Colour</label>
+          <select id="colour" required disabled><option value="">প্রথমে প্রোডাক্ট নির্বাচন করুন</option></select>
+        </div>
+        <div class="field">
+          <label for="size">সাইজ</label>
+          <select id="size" required>
+            <option value="">সাইজ নির্বাচন</option><option value="M">M</option><option value="L">L</option>
+            <option value="XL">XL</option><option value="XXL">XXL</option><option value="Free Size">Free Size</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qty">পরিমাণ</label>
+          <input id="qty" type="number" min="1" max="20" value="1" required>
+        </div>
+        <div class="field">
+          <label for="name">আপনার নাম</label>
+          <input id="name" autocomplete="name" required placeholder="নাম লিখুন">
+        </div>
+        <div class="field">
+          <label for="phone">মোবাইল নম্বর</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01XXXXXXXXX">
+        </div>
+        <div class="field full">
+          <label for="area">ডেলিভারি এলাকা</label>
+          <select id="area" required>
+            <option value="">এলাকা নির্বাচন</option>
+            <option value="ঢাকা">ঢাকার ভিতরে — ৳৭০</option>
+            <option value="ঢাকার বাইরে">ঢাকার বাইরে — ৳১২০</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="address">সম্পূর্ণ ঠিকানা</label>
+          <textarea id="address" autocomplete="street-address" required placeholder="বাসা/রোড, এলাকা, থানা, জেলা"></textarea>
+        </div>
+        <div class="field full">
+          <label for="note">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+          <input id="note" placeholder="কোনো নির্দেশনা থাকলে লিখুন">
+        </div>
+        <div class="order-summary" id="orderSummary">
+          <div class="summary-line"><span>প্রোডাক্টের দাম</span><strong id="summaryPrice">৳০</strong></div>
+          <div class="summary-line"><span>ডেলিভারি চার্জ</span><strong id="summaryDelivery">৳০</strong></div>
+          <div class="summary-line summary-total"><span>সর্বমোট</span><strong id="summaryTotal">৳০</strong></div>
+          <div id="deliveryMessage">প্রোডাক্ট ও এলাকা নির্বাচন করলে মোট দাম দেখা যাবে।</div>
+        </div>
+        <button class="btn" id="submitOrder" type="submit">CONFIRM ORDER</button>
+        <div class="notice">অর্ডার সাবমিট করলে আপনার দেওয়া তথ্য অর্ডার প্রসেসিংয়ের জন্য সংরক্ষিত হবে।</div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> ROARAH WEAR · SIMPLE LOOKS. BIGGER STORIES.<br>Made for your everyday style.</div>
+</footer>
+
+<a href="https://wa.me/8801906734661" class="whatsapp-float" target="_blank" rel="noopener">WhatsApp</a>
+
+<div id="quickViewModal" class="quick-view-modal" aria-hidden="true">
+  <div class="quick-view-content" role="dialog" aria-modal="true" aria-labelledby="quickViewName">
+    <button id="closeQuickView" class="close-quick-view" type="button" aria-label="Close">×</button>
+    <img id="quickViewImage" src="" alt="Product">
+    <h2 id="quickViewName"></h2>
+    <p id="quickViewPrice"></p>
+    <div id="quickViewDetails" class="quick-details"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+// Google Apps Script Web App URL
 const API_URL = "https://script.google.com/macros/s/AKfycbwGNVIhgzDF_DI4ynwBr00lVemNpMZHVjy-RDwSvtN4Bkgqf_nfqAkOdKhBAH4Z19Zw/exec";
 
-  let products = [];
-  const productGrid = document.getElementById("products");
-  const productSelect = document.getElementById("product");
-  document.getElementById("year").textContent = new Date().getFullYear();
+let products = [];
+const productGrid = document.getElementById("products");
+const productSelect = document.getElementById("product");
+const colourSelect = document.getElementById("colour");
+const areaSelect = document.getElementById("area");
+const qtyInput = document.getElementById("qty");
+const statusBox = document.getElementById("status");
 
-  
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function imageUrl(url) {
+  if (!url) return "";
+  const match = String(url).match(/(?:\/d\/|id=)([a-zA-Z0-9_-]+)/);
+  return match ? "https://drive.google.com/thumbnail?id=" + match[1] + "&sz=w1000" : url;
+}
+
+function getVariants(productName) {
+  return products.filter(p => String(p.name) === String(productName));
+}
+
+function selectedVariant() {
+  const variants = getVariants(productSelect.value);
+  return variants.find(p => String(p.colour || "") === String(colourSelect.value)) || variants[0] || null;
+}
+
+function money(value) {
+  return "৳" + Number(value || 0).toLocaleString("en-US");
+}
+
+function isFreeDelivery(product) {
+  return String(product?.deliveryType || "STANDARD").trim().toUpperCase() === "FREE";
+}
+
+function deliveryCost(product) {
+  if (!product || isFreeDelivery(product)) return 0;
+  const area = String(areaSelect.value || "").trim();
+  if (area === "ঢাকা" || area.includes("ঢাকার ভিতরে")) return 70;
+  if (area === "ঢাকার বাইরে" || area.includes("ঢাকার বাইরে")) return 120;
+  return 0;
+}
+
+function updateOrderSummary() {
+  const product = selectedVariant();
+  const quantity = Math.max(1, Number(qtyInput.value || 1));
+  const unitPrice = Number(product?.price || 0);
+  const itemTotal = unitPrice * quantity;
+  const fee = deliveryCost(product);
+  const total = itemTotal + fee;
+
+  document.getElementById("summaryPrice").textContent = money(itemTotal);
+  document.getElementById("summaryDelivery").textContent = !product
+    ? "৳০"
+    : isFreeDelivery(product)
+      ? "FREE"
+      : areaSelect.value
+        ? money(fee)
+        : "এলাকা নির্বাচন করুন";
+  document.getElementById("summaryTotal").textContent = money(total);
+
+  const message = document.getElementById("deliveryMessage");
+  if (!product) {
+    message.textContent = "প্রোডাক্ট ও এলাকা নির্বাচন করলে মোট দাম দেখা যাবে।";
+  } else if (isFreeDelivery(product)) {
+    message.textContent = "এই প্রোডাক্টে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।";
+  } else if (!areaSelect.value) {
+    message.textContent = "ডেলিভারি এলাকা নির্বাচন করুন।";
+  } else {
+    message.textContent = "ডেলিভারি চার্জ এলাকার ভিত্তিতে যোগ হয়েছে।";
+  }
+}
+
+function populateColours(productName, preferredColour) {
+  const variants = getVariants(productName);
+  colourSelect.innerHTML = "";
+  if (!variants.length) {
+    colourSelect.disabled = true;
+    colourSelect.innerHTML = '<option value="">Colour পাওয়া যায়নি</option>';
+    return;
+  }
+  colourSelect.disabled = false;
+  variants.forEach((variant, index) => {
+    const option = document.createElement("option");
+    option.value = variant.colour || "";
+    option.textContent = variant.colour || ("Option " + (index + 1));
+    colourSelect.appendChild(option);
+  });
+  const preferredExists = variants.some(v => String(v.colour || "") === String(preferredColour || ""));
+  colourSelect.value = preferredExists ? (preferredColour || "") : (variants[0].colour || "");
+}
+
+function openOrderFor(productName, colour) {
+  productSelect.value = productName;
+  populateColours(productName, colour);
+  // Recalculate after both product and colour controls have updated.
+  updateOrderSummary();
+  requestAnimationFrame(updateOrderSummary);
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function openQuickView(name, variant) {
+  const modal = document.getElementById("quickViewModal");
+  const img = document.getElementById("quickViewImage");
+  img.src = imageUrl(variant.image);
+  img.style.display = variant.image ? "block" : "none";
+  document.getElementById("quickViewName").textContent = name;
+  const sale = Number(variant.price || 0);
+  const original = Number(variant.originalPrice || 0);
+  document.getElementById("quickViewPrice").textContent = original > sale
+    ? money(sale) + "  (আগের দাম " + money(original) + ")"
+    : money(sale);
+  const details = document.getElementById("quickViewDetails");
+  const description = String(variant.description || "").trim();
+  const fabricGsm = String(
+    variant.fabricGsm || variant.fabric || variant.gsm ||
+    ((description.match(/[^.\\n]*(?:GSM|fabric|ফেব্রিক)[^.\\n]*/i) || [])[0] || "")
+  ).trim();
+  const sizeGuide = String(
+    variant.sizeGuide || variant.sizes || variant.size ||
+    ((description.match(/[^.\\n]*(?:size|সাইজ|chest|বুক|length|লম্বা)[^.\\n]*/i) || [])[0] || "")
+  ).trim();
+  const colour = String(variant.colour || "").trim();
+
+  const detailItems = [
+    ["PRODUCT DESCRIPTION", description],
+    ["FABRIC & GSM", fabricGsm],
+    ["SIZE GUIDE", sizeGuide],
+    ["COLOUR", colour]
+  ];
+  details.innerHTML = "";
+  detailItems.forEach(([heading, value]) => {
+    if (!value) return;
+    const section = document.createElement("section");
+    section.className = "quick-detail";
+    const title = document.createElement("h3");
+    title.textContent = heading;
+    const content = document.createElement("div");
+    content.textContent = value;
+    section.append(title, content);
+    details.appendChild(section);
+  });
+  modal.style.display = "flex";
+  modal.setAttribute("aria-hidden", "false");
+}
+
 function renderProducts(items) {
-  products = items || [];
+  products = Array.isArray(items) ? items : [];
+  // Keep the brand hero independent from product selection; product photos stay on their own cards.
   productGrid.innerHTML = "";
-  productSelect.innerHTML =
-    '<option value="">প্রোডাক্ট নির্বাচন করুন</option>';
+  productSelect.innerHTML = '<option value="">প্রোডাক্ট নির্বাচন করুন</option>';
 
   if (!products.length) {
-    productGrid.innerHTML =
-      '<div class="empty">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</div>';
+    productGrid.innerHTML = '<div class="empty">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</div>';
     return;
   }
 
-  // একই নামের প্রোডাক্ট এক কার্ডে Group করা
   const grouped = {};
-
-  products.forEach(p => {
-    if (!grouped[p.name]) grouped[p.name] = [];
-    grouped[p.name].push(p);
+  products.forEach(product => {
+    if (!product || !product.name) return;
+    if (!grouped[product.name]) grouped[product.name] = [];
+    grouped[product.name].push(product);
   });
 
   Object.keys(grouped).forEach(name => {
     const variants = grouped[name];
+    const first = variants[0];
 
     const option = document.createElement("option");
     option.value = name;
-    option.textContent = name + " — ৳" + variants[0].price;
+    option.textContent = name + " — " + money(first.price);
     productSelect.appendChild(option);
 
     const card = document.createElement("article");
     card.className = "product";
 
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "product-image-wrap";
     const img = document.createElement("img");
     img.alt = name;
-
-    function showImage(url) {
-      if (!url) {
-        img.style.display = "none";
-        return;
-      }
-
-      const match = url.match(/\/file\/d\/([^/]+)/) ||
-                    url.match(/[?&]id=([^&]+)/);
-
-      img.src = match
-        ? "https://drive.google.com/uc?export=view&id=" + match[1]
-        : url;
-
-      img.style.display = "block";
-    }
-
-    showImage(variants[0].image);
+    img.loading = "lazy";
+    img.src = imageUrl(first.image);
+    img.onerror = () => { img.style.display = "none"; };
+    imageWrap.appendChild(img);
 
     const info = document.createElement("div");
     info.className = "product-info";
@@ -145,79 +452,193 @@ function renderProducts(items) {
 
     const price = document.createElement("div");
     price.className = "price";
-    price.textContent = "৳" + variants[0].price;
 
-    const colourLabel = document.createElement("label");
-    colourLabel.textContent = "Colour নির্বাচন করুন";
+    let currentVariant = 0;
+    const colourSlider = document.createElement("div");
+    colourSlider.className = "colour-slider";
+    const prev = document.createElement("button");
+    prev.type = "button";
+    prev.className = "colour-arrow";
+    prev.textContent = "‹";
+    prev.setAttribute("aria-label", "Previous colour");
+    const colourName = document.createElement("span");
+    colourName.className = "colour-name";
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "colour-arrow";
+    next.textContent = "›";
+    next.setAttribute("aria-label", "Next colour");
 
-    const colourSelect = document.createElement("select");
+    function updateCardVariant() {
+      const variant = variants[currentVariant];
+      img.style.display = variant.image ? "block" : "none";
+      img.src = imageUrl(variant.image);
+      colourName.textContent = variant.colour || "Default";
+      const sale = Number(variant.price || 0);
+      const original = Number(variant.originalPrice || 0);
+      price.innerHTML = "";
+      if (original > sale) {
+        const oldPrice = document.createElement("span");
+        oldPrice.className = "original-price";
+        oldPrice.textContent = money(original);
+        const newPrice = document.createElement("span");
+        newPrice.className = "sale-price";
+        newPrice.textContent = money(sale);
+        price.append(oldPrice, newPrice);
+      } else {
+        price.textContent = money(sale);
+      }
+    }
 
-    variants.forEach((v, i) => {
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = v.colour || "Default";
-      colourSelect.appendChild(opt);
-    });
-
-    colourSelect.addEventListener("change", () => {
-      const selected = variants[Number(colourSelect.value)];
-      showImage(selected.image);
-    });
-
-    const desc = document.createElement("div");
-    desc.className = "muted";
-    desc.textContent = variants[0].description || "ROARAH WEAR";
-
-    const btn = document.createElement("button");
-    btn.className = "btn";
-    btn.textContent = "ORDER NOW";
-
-    btn.onclick = () => {
-      productSelect.value = name;
-      document.getElementById("order").scrollIntoView({
-        behavior: "smooth"
-      });
+    prev.onclick = () => {
+      currentVariant = (currentVariant - 1 + variants.length) % variants.length;
+      updateCardVariant();
     };
+    next.onclick = () => {
+      currentVariant = (currentVariant + 1) % variants.length;
+      updateCardVariant();
+    };
+    colourSlider.append(prev, colourName, next);
 
-    info.append(
-      title, price, colourLabel, colourSelect, desc, btn
-    );
+    const actions = document.createElement("div");
+    actions.className = "product-actions";
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.className = "btn";
+    orderButton.textContent = "ORDER NOW";
+    orderButton.onclick = () => openOrderFor(name, variants[currentVariant].colour);
 
-    card.append(img, info);
+    const wishlistButton = document.createElement("button");
+    wishlistButton.type = "button";
+    wishlistButton.className = "wishlist-btn";
+    wishlistButton.textContent = "♡";
+    wishlistButton.title = "Add to Wishlist";
+    wishlistButton.setAttribute("aria-label", "Add to Wishlist");
+    wishlistButton.onclick = () => {
+      const active = wishlistButton.classList.toggle("active");
+      wishlistButton.textContent = active ? "♥" : "♡";
+      wishlistButton.setAttribute("aria-label", active ? "Remove from Wishlist" : "Add to Wishlist");
+    };
+    actions.append(orderButton, wishlistButton);
+
+    const quickView = document.createElement("button");
+    quickView.type = "button";
+    quickView.className = "quick-view-btn";
+    quickView.textContent = "QUICK VIEW";
+    quickView.onclick = () => openQuickView(name, variants[currentVariant]);
+
+    info.append(title, price, colourSlider, actions, quickView);
+    card.append(imageWrap, info);
     productGrid.appendChild(card);
+    updateCardVariant();
   });
 }
 
-  async function loadProducts(){
-    if(API_URL.startsWith("PASTE_")) { renderProducts([]); return; }
-    try {
-  const res = await fetch(API_URL);
-  console.log("API STATUS:", res.status);
-  const data = await res.json();
-  renderProducts(Array.isArray(data) ? data : (data.products || []));
+async function loadProducts() {
+  productGrid.innerHTML = '<div class="empty">প্রোডাক্ট লোড হচ্ছে…</div>';
+  try {
+    const response = await fetch(API_URL, {method:"GET", cache:"no-store"});
+    if (!response.ok) throw new Error("Server response: " + response.status);
+    const data = await response.json();
+    if (data && data.success === false) throw new Error(data.message || "API error");
+    const items = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
+    renderProducts(items);
+  } catch (error) {
+    console.error("ROARAH product loading error:", error);
+    productGrid.innerHTML = '<div class="empty">প্রোডাক্ট লোড করা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি Refresh করুন।<br><small>' +
+      String(error.message || error) + '</small></div>';
   }
-    catch(e){ productGrid.innerHTML='<div class="empty">প্রোডাক্ট লোড করা যায়নি। পরে আবার চেষ্টা করুন।</div>'; }
+}
+
+productSelect.addEventListener("change", () => {
+  populateColours(productSelect.value);
+  updateOrderSummary();
+  requestAnimationFrame(updateOrderSummary);
+});
+colourSelect.addEventListener("change", updateOrderSummary);
+areaSelect.addEventListener("change", updateOrderSummary);
+qtyInput.addEventListener("input", updateOrderSummary);
+
+document.getElementById("orderForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  statusBox.textContent = "";
+
+  const product = selectedVariant();
+  if (!product) {
+    statusBox.innerHTML = '<div class="error-message">অনুগ্রহ করে একটি প্রোডাক্ট নির্বাচন করুন।</div>';
+    return;
   }
 
-  document.getElementById("orderForm").addEventListener("submit", async (e)=>{
-    e.preventDefault();
-    const status=document.getElementById("status");
-    if(API_URL.startsWith("PASTE_")) { status.textContent="ওয়েবসাইট চালু করার আগে Google Apps Script URL সেট করতে হবে।"; return; }
-    const data={
-      product:productSelect.value, size:document.getElementById("size").value,
-      quantity:document.getElementById("qty").value, name:document.getElementById("name").value.trim(),
-      phone:document.getElementById("phone").value.trim(), area:document.getElementById("area").value,
-      address:document.getElementById("address").value.trim(), note:document.getElementById("note").value.trim()
-    };
-    if(!/^(?:\+?88)?01[3-9]\d{8}$/.test(data.phone.replace(/\s/g,""))){status.textContent="সঠিক বাংলাদেশি মোবাইল নম্বর দিন।";return;}
-    status.textContent="অর্ডার পাঠানো হচ্ছে…";
-    try{
-      await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
-      status.textContent="আপনার অর্ডার গ্রহণের অনুরোধ পাঠানো হয়েছে। প্রয়োজনে আমরা ফোনে যোগাযোগ করব।";
-      e.target.reset();
-    }catch(err){status.textContent="অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।";}
-  });
-  loadProducts();
+  const phone = document.getElementById("phone").value.trim().replace(/\s/g, "");
+  if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(phone)) {
+    statusBox.innerHTML = '<div class="error-message">সঠিক বাংলাদেশি মোবাইল নম্বর দিন।</div>';
+    return;
+  }
+
+  const quantity = Math.max(1, Number(qtyInput.value || 1));
+  const fee = deliveryCost(product);
+  const total = Number(product.price || 0) * quantity + fee;
+  const data = {
+    product: productSelect.value,
+    colour: product.colour || "",
+    size: document.getElementById("size").value,
+    quantity,
+    name: document.getElementById("name").value.trim(),
+    phone,
+    deliveryArea: areaSelect.value,
+    deliveryFee: fee,
+    deliveryType: isFreeDelivery(product) ? "FREE" : "STANDARD",
+    address: document.getElementById("address").value.trim(),
+    notes: document.getElementById("note").value.trim(),
+    total
+  };
+
+  const submitButton = document.getElementById("submitOrder");
+  submitButton.disabled = true;
+  submitButton.textContent = "PLEASE WAIT…";
+  statusBox.textContent = "অর্ডার পাঠানো হচ্ছে…";
+
+  try {
+    await fetch(API_URL, {
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(data)
+    });
+    statusBox.innerHTML = '<div class="success-message">আপনার অর্ডারের অনুরোধ পাঠানো হয়েছে।<br>প্রয়োজনে আমরা ফোনে যোগাযোগ করব।</div>';
+    event.target.reset();
+    colourSelect.disabled = true;
+    colourSelect.innerHTML = '<option value="">প্রথমে প্রোডাক্ট নির্বাচন করুন</option>';
+    updateOrderSummary();
+  } catch (error) {
+    console.error("ROARAH order error:", error);
+    statusBox.innerHTML = '<div class="error-message">অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</div>';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "CONFIRM ORDER";
+  }
+});
+
+const quickViewModal = document.getElementById("quickViewModal");
+document.getElementById("closeQuickView").addEventListener("click", () => {
+  quickViewModal.style.display = "none";
+  quickViewModal.setAttribute("aria-hidden", "true");
+});
+quickViewModal.addEventListener("click", (event) => {
+  if (event.target === quickViewModal) {
+    quickViewModal.style.display = "none";
+    quickViewModal.setAttribute("aria-hidden", "true");
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    quickViewModal.style.display = "none";
+    quickViewModal.setAttribute("aria-hidden", "true");
+  }
+});
+
+updateOrderSummary();
+loadProducts();
 </script>
 </body>
 </html>
