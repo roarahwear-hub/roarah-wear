@@ -56,6 +56,13 @@
     .original-price{color:#9B948C;text-decoration:line-through;font-size:12px;font-weight:400;margin-right:7px}
     .sale-price{color:#9B2525;font-size:17px;font-weight:900}
     .product-meta{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}
+    .available-sizes{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
+    .available-sizes-label{font-size:10px;color:var(--muted);font-weight:700;margin-right:2px}
+    .size-badge{display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:4px 7px;border:1px solid var(--line);border-radius:5px;background:var(--cream);font-size:10px;font-weight:800;color:var(--gold-dark)}
+    .measurement-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+    .measurement-table th,.measurement-table td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .measurement-table th{color:var(--gold-dark);font-size:10px;letter-spacing:.4px}
+    .measurement-table td{color:var(--muted);white-space:pre-line}
     .delivery-badge{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 9px;border-radius:30px;background:#EAF5EC;color:#287A45;font-size:10px;font-weight:800}
     .delivery-badge.standard{background:#F2EBDD;color:#806038}
     .product-actions{display:grid;grid-template-columns:1fr 42px;gap:8px;margin-top:12px}
@@ -370,36 +377,57 @@ function openQuickView(name, variant) {
   document.getElementById("quickViewPrice").textContent = original > sale
     ? money(sale) + "  (আগের দাম " + money(original) + ")"
     : money(sale);
-  const details = document.getElementById("quickViewDetails");
-  const description = String(variant.description || "").trim();
-  const fabricGsm = String(
-    variant.fabricGsm || variant.fabric || variant.gsm ||
-    ((description.match(/[^.\\n]*(?:GSM|fabric|ফেব্রিক)[^.\\n]*/i) || [])[0] || "")
-  ).trim();
-  const sizeGuide = String(
-    variant.sizeGuide || variant.sizes || variant.size ||
-    ((description.match(/[^.\\n]*(?:size|সাইজ|chest|বুক|length|লম্বা)[^.\\n]*/i) || [])[0] || "")
-  ).trim();
-  const colour = String(variant.colour || "").trim();
 
-  const detailItems = [
-    ["PRODUCT DESCRIPTION", description],
-    ["FABRIC & GSM", fabricGsm],
-    ["SIZE GUIDE", sizeGuide],
-    ["COLOUR", colour]
-  ];
+  const details = document.getElementById("quickViewDetails");
   details.innerHTML = "";
-  detailItems.forEach(([heading, value]) => {
-    if (!value) return;
+  const addTextSection = (heading, value) => {
+    const text = String(value || "").trim();
+    if (!text) return;
     const section = document.createElement("section");
     section.className = "quick-detail";
     const title = document.createElement("h3");
     title.textContent = heading;
     const content = document.createElement("div");
-    content.textContent = value;
+    content.textContent = text;
     section.append(title, content);
     details.appendChild(section);
-  });
+  };
+
+  addTextSection("PRODUCT DESCRIPTION", variant.description);
+  addTextSection("FABRIC", variant.fabric);
+  addTextSection("GSM", variant.gsm);
+
+  const measurements = String(variant.sizeMeasurements || "").trim();
+  if (measurements) {
+    const section = document.createElement("section");
+    section.className = "quick-detail";
+    const title = document.createElement("h3");
+    title.textContent = "SIZE MEASUREMENTS";
+    const table = document.createElement("table");
+    table.className = "measurement-table";
+    const head = document.createElement("thead");
+    head.innerHTML = "<tr><th>SIZE</th><th>MEASUREMENT</th></tr>";
+    const body = document.createElement("tbody");
+    measurements.split(/\r?\n/).map(line => line.trim()).filter(Boolean).forEach(line => {
+      const parts = line.split(/:\s*/);
+      const tr = document.createElement("tr");
+      const sizeCell = document.createElement("td");
+      const detailCell = document.createElement("td");
+      if (parts.length > 1) {
+        sizeCell.textContent = parts.shift();
+        detailCell.textContent = parts.join(": ");
+      } else {
+        sizeCell.textContent = "—";
+        detailCell.textContent = line;
+      }
+      tr.append(sizeCell, detailCell);
+      body.appendChild(tr);
+    });
+    table.append(head, body);
+    section.append(title, table);
+    details.appendChild(section);
+  }
+  addTextSection("COLOUR", variant.colour);
   modal.style.display = "flex";
   modal.setAttribute("aria-hidden", "false");
 }
@@ -453,6 +481,9 @@ function renderProducts(items) {
     const price = document.createElement("div");
     price.className = "price";
 
+    const sizesWrap = document.createElement("div");
+    sizesWrap.className = "available-sizes";
+
     let currentVariant = 0;
     const colourSlider = document.createElement("div");
     colourSlider.className = "colour-slider";
@@ -487,6 +518,20 @@ function renderProducts(items) {
         price.append(oldPrice, newPrice);
       } else {
         price.textContent = money(sale);
+      }
+      sizesWrap.innerHTML = "";
+      const sizeValues = String(variant.availableSizes || "").split(/[,،|]/).map(size => size.trim()).filter(Boolean);
+      if (sizeValues.length) {
+        const label = document.createElement("span");
+        label.className = "available-sizes-label";
+        label.textContent = "Sizes:";
+        sizesWrap.appendChild(label);
+        sizeValues.forEach(size => {
+          const badge = document.createElement("span");
+          badge.className = "size-badge";
+          badge.textContent = size;
+          sizesWrap.appendChild(badge);
+        });
       }
     }
 
@@ -527,7 +572,7 @@ function renderProducts(items) {
     quickView.textContent = "QUICK VIEW";
     quickView.onclick = () => openQuickView(name, variants[currentVariant]);
 
-    info.append(title, price, colourSlider, actions, quickView);
+    info.append(title, price, sizesWrap, colourSlider, actions, quickView);
     card.append(imageWrap, info);
     productGrid.appendChild(card);
     updateCardVariant();
