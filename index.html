@@ -618,6 +618,7 @@ colourSelect.addEventListener("change", updateOrderSummary);
 areaSelect.addEventListener("change", updateOrderSummary);
 qtyInput.addEventListener("input", updateOrderSummary);
 
+
 document.getElementById("orderForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   statusBox.textContent = "";
@@ -628,10 +629,11 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
     return;
   }
 
-  // Convert Bangla digits to English digits before validating/saving.
+  // Convert Bangla digits to English digits.
   const rawPhone = document.getElementById("phone").value.trim().replace(/\s/g, "");
   const banglaDigits = "০১২৩৪৫৬৭৮৯";
   const phone = rawPhone.replace(/[০-৯]/g, digit => banglaDigits.indexOf(digit));
+
   if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(phone)) {
     statusBox.innerHTML = '<div class="error-message">Enter a valid Bangladesh phone number. / সঠিক বাংলাদেশি মোবাইল নম্বর দিন।</div>';
     return;
@@ -640,7 +642,11 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
   const quantity = Math.max(1, Number(qtyInput.value || 1));
   const fee = deliveryCost(product);
   const total = Number(product.price || 0) * quantity + fee;
+
+  const orderId = "RW-" + Date.now();
+
   const data = {
+    orderId,
     product: productSelect.value,
     colour: product.colour || "",
     size: document.getElementById("size").value,
@@ -662,24 +668,69 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
 
   try {
     await fetch(API_URL, {
-      method:"POST",
-      mode:"no-cors",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify(data)
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
     });
-    statusBox.innerHTML = '<div class="success-message">Your order request has been submitted. / আপনার অর্ডারের অনুরোধ পাঠানো হয়েছে।<br>We will contact you if needed. / প্রয়োজনে আমরা ফোনে যোগাযোগ করব।</div>';
-    event.target.reset();
-    colourSelect.disabled = true;
-    colourSelect.innerHTML = '<option value="">Select a product first / আগে পণ্য নির্বাচন করুন</option>';
-    updateOrderSummary();
+
+    let orderSaved = false;
+
+    for (let attempt = 0; attempt < 10; attempt++) {
+      try {
+        const verifyUrl = API_URL
+          + "?action=checkOrder&orderId="
+          + encodeURIComponent(orderId);
+
+        const response = await fetch(verifyUrl, {
+          method: "GET",
+          cache: "no-store"
+        });
+
+        const result = await response.json();
+
+        if (result.success && result.found) {
+          orderSaved = true;
+          break;
+        }
+      } catch (verifyError) {
+        console.log("Order verification attempt:", attempt + 1);
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 1500));
+    }
+
+    if (orderSaved) {
+      statusBox.innerHTML =
+        '<div class="success-message">Order confirmed! / আপনার অর্ডার সফলভাবে গ্রহণ করা হয়েছে।<br>Order ID: <strong>' +
+        orderId +
+        '</strong><br>We will contact you if needed. / প্রয়োজনে আমরা ফোনে যোগাযোগ করব।</div>';
+
+      event.target.reset();
+      colourSelect.disabled = true;
+      colourSelect.innerHTML = '<option value="">Select a product first / আগে পণ্য নির্বাচন করুন</option>';
+      updateOrderSummary();
+
+    } else {
+      statusBox.innerHTML =
+        '<div class="success-message">Your order was sent. Confirmation is pending. / অর্ডার পাঠানো হয়েছে, নিশ্চিতকরণ বাকি।<br>Order ID: <strong>' +
+        orderId +
+        '</strong><br>Please contact us if needed. / প্রয়োজনে আমাদের সঙ্গে যোগাযোগ করুন।</div>';
+    }
+
   } catch (error) {
     console.error("ROARAH order error:", error);
-    statusBox.innerHTML = '<div class="error-message">Could not submit your order. Please try again. / অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</div>';
+    statusBox.innerHTML =
+      '<div class="error-message">Could not send your order. Please try again. / অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</div>';
+
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "CONFIRM ORDER / অর্ডার নিশ্চিত করুন";
   }
 });
+
 
 const quickViewModal = document.getElementById("quickViewModal");
 document.getElementById("closeQuickView").addEventListener("click", () => {
