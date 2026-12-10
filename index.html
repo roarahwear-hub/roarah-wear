@@ -49,6 +49,7 @@
     .product{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,box-shadow .2s}
     .product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
     .product-image-wrap{position:relative;background:var(--cream-deep);overflow:hidden}
+    .discount-badge{position:absolute;top:10px;left:10px;z-index:2;padding:7px 10px;border-radius:5px;background:#9B2525;color:#fff;font-size:11px;font-weight:900;letter-spacing:.4px;box-shadow:0 3px 10px rgba(0,0,0,.14)}
     .product img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
     .product-info{padding:14px}
     .product-name{font-size:15px;font-weight:800;margin-bottom:7px}
@@ -178,67 +179,67 @@
     <div class="wrap order-grid">
       <div class="order-copy">
         <div class="eyebrow">CASH ON DELIVERY</div>
-        <h2>PLACE YOUR ORDER</h2>
-        <p>আপনার পছন্দের প্রোডাক্টটি নির্বাচন করে অর্ডার সম্পন্ন করুন। অর্ডার পাওয়ার পর প্রয়োজনে আমাদের টিম আপনার সঙ্গে যোগাযোগ করবে।</p>
+        <h2>PLACE YOUR ORDER / অর্ডার করুন</h2>
+        <p>Select your favourite product and complete your order. / আপনার পছন্দের পণ্য নির্বাচন করে অর্ডার সম্পন্ন করুন। অর্ডার পাওয়ার পর প্রয়োজনে আমরা আপনার সঙ্গে যোগাযোগ করব।</p>
         <div class="order-benefits">
-          <div>✓ সহজ অর্ডার প্রক্রিয়া</div>
+          <div>✓ Easy Ordering / সহজ অর্ডার প্রক্রিয়া</div>
           <div>✓ Cash on Delivery</div>
-          <div>✓ Free Delivery প্রযোজ্য প্রোডাক্টে ডেলিভারি চার্জ ৳০</div>
+          <div>✓ Free Delivery on selected products / নির্দিষ্ট পণ্যে ডেলিভারি চার্জ ৳০</div>
         </div>
       </div>
 
       <form id="orderForm">
         <div class="field full">
-          <label for="product">প্রোডাক্ট</label>
-          <select id="product" required><option value="">প্রোডাক্ট নির্বাচন করুন</option></select>
+          <label for="product">Product / পণ্য</label>
+          <select id="product" required><option value="">Select Product / পণ্য নির্বাচন করুন</option></select>
         </div>
         <div class="field">
-          <label for="colour">Colour</label>
-          <select id="colour" required disabled><option value="">প্রথমে প্রোডাক্ট নির্বাচন করুন</option></select>
+          <label for="colour">Colour / রং</label>
+          <select id="colour" required disabled><option value="">Select a product first / আগে পণ্য নির্বাচন করুন</option></select>
         </div>
         <div class="field">
-          <label for="size">সাইজ</label>
+          <label for="size">Size / সাইজ</label>
           <select id="size" required>
-            <option value="">সাইজ নির্বাচন</option><option value="M">M</option><option value="L">L</option>
+            <option value="">Select Size / সাইজ নির্বাচন করুন</option><option value="M">M</option><option value="L">L</option>
             <option value="XL">XL</option><option value="XXL">XXL</option><option value="Free Size">Free Size</option>
           </select>
         </div>
         <div class="field">
-          <label for="qty">পরিমাণ</label>
+          <label for="qty">Quantity / পরিমাণ</label>
           <input id="qty" type="number" min="1" max="20" value="1" required>
         </div>
         <div class="field">
-          <label for="name">আপনার নাম</label>
-          <input id="name" autocomplete="name" required placeholder="নাম লিখুন">
+          <label for="name">Full Name / আপনার নাম</label>
+          <input id="name" autocomplete="name" required placeholder="Enter your name / আপনার নাম লিখুন">
         </div>
         <div class="field">
-          <label for="phone">মোবাইল নম্বর</label>
+          <label for="phone">Phone Number / মোবাইল নম্বর</label>
           <input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01XXXXXXXXX">
         </div>
         <div class="field full">
-          <label for="area">ডেলিভারি এলাকা</label>
+          <label for="area">Delivery Area / ডেলিভারি এলাকা</label>
           <select id="area" required>
-            <option value="">এলাকা নির্বাচন</option>
-            <option value="ঢাকা">ঢাকার ভিতরে — ৳৭০</option>
-            <option value="ঢাকার বাইরে">ঢাকার বাইরে — ৳১২০</option>
+            <option value="">Select Area / এলাকা নির্বাচন করুন</option>
+            <option value="ঢাকা">Inside Dhaka / ঢাকার ভিতরে — ৳৭০</option>
+            <option value="ঢাকার বাইরে">Outside Dhaka / ঢাকার বাইরে — ৳১২০</option>
           </select>
         </div>
         <div class="field full">
-          <label for="address">সম্পূর্ণ ঠিকানা</label>
-          <textarea id="address" autocomplete="street-address" required placeholder="বাসা/রোড, এলাকা, থানা, জেলা"></textarea>
+          <label for="address">Full Address / সম্পূর্ণ ঠিকানা</label>
+          <textarea id="address" autocomplete="street-address" required placeholder="House/Road, Area, Thana, District / বাসা/রোড, এলাকা, থানা, জেলা"></textarea>
         </div>
         <div class="field full">
-          <label for="note">অতিরিক্ত নোট (ঐচ্ছিক)</label>
-          <input id="note" placeholder="কোনো নির্দেশনা থাকলে লিখুন">
+          <label for="note">Order Note (Optional) / অতিরিক্ত নোট (ঐচ্ছিক)</label>
+          <input id="note" placeholder="Any special instructions / কোনো নির্দেশনা থাকলে লিখুন">
         </div>
         <div class="order-summary" id="orderSummary">
-          <div class="summary-line"><span>প্রোডাক্টের দাম</span><strong id="summaryPrice">৳০</strong></div>
-          <div class="summary-line"><span>ডেলিভারি চার্জ</span><strong id="summaryDelivery">৳০</strong></div>
-          <div class="summary-line summary-total"><span>সর্বমোট</span><strong id="summaryTotal">৳০</strong></div>
-          <div id="deliveryMessage">প্রোডাক্ট ও এলাকা নির্বাচন করলে মোট দাম দেখা যাবে।</div>
+          <div class="summary-line"><span>Product Price / পণ্যের দাম</span><strong id="summaryPrice">৳০</strong></div>
+          <div class="summary-line"><span>Delivery Charge / ডেলিভারি চার্জ</span><strong id="summaryDelivery">৳০</strong></div>
+          <div class="summary-line summary-total"><span>Grand Total / সর্বমোট</span><strong id="summaryTotal">৳০</strong></div>
+          <div id="deliveryMessage">Select product and area to see total. / পণ্য ও এলাকা নির্বাচন করলে মোট দাম দেখা যাবে।</div>
         </div>
-        <button class="btn" id="submitOrder" type="submit">CONFIRM ORDER</button>
-        <div class="notice">অর্ডার সাবমিট করলে আপনার দেওয়া তথ্য অর্ডার প্রসেসিংয়ের জন্য সংরক্ষিত হবে।</div>
+        <button class="btn" id="submitOrder" type="submit">CONFIRM ORDER / অর্ডার নিশ্চিত করুন</button>
+        <div class="notice">By placing your order, you agree that your details may be used to process it. / অর্ডার করলে আপনার দেওয়া তথ্য অর্ডার প্রসেসিংয়ের জন্য ব্যবহার করা হবে।</div>
         <div class="status" id="status" aria-live="polite"></div>
       </form>
     </div>
@@ -320,7 +321,7 @@ function updateOrderSummary() {
   document.getElementById("summaryDelivery").textContent = !product
     ? "৳০"
     : isFreeDelivery(product)
-      ? "FREE"
+      ? "FREE / ফ্রি"
       : areaSelect.value
         ? money(fee)
         : "এলাকা নির্বাচন করুন";
@@ -328,9 +329,9 @@ function updateOrderSummary() {
 
   const message = document.getElementById("deliveryMessage");
   if (!product) {
-    message.textContent = "প্রোডাক্ট ও এলাকা নির্বাচন করলে মোট দাম দেখা যাবে।";
+    message.textContent = "Select product and area to see total. / পণ্য ও এলাকা নির্বাচন করলে মোট দাম দেখা যাবে।";
   } else if (isFreeDelivery(product)) {
-    message.textContent = "এই প্রোডাক্টে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।";
+    message.textContent = "Free delivery on this product. / এই পণ্যে ডেলিভারি সম্পূর্ণ ফ্রি।";
   } else if (!areaSelect.value) {
     message.textContent = "ডেলিভারি এলাকা নির্বাচন করুন।";
   } else {
@@ -436,7 +437,7 @@ function renderProducts(items) {
   products = Array.isArray(items) ? items : [];
   // Keep the brand hero independent from product selection; product photos stay on their own cards.
   productGrid.innerHTML = "";
-  productSelect.innerHTML = '<option value="">প্রোডাক্ট নির্বাচন করুন</option>';
+  productSelect.innerHTML = '<option value="">Select Product / পণ্য নির্বাচন করুন</option>';
 
   if (!products.length) {
     productGrid.innerHTML = '<div class="empty">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</div>';
@@ -470,6 +471,10 @@ function renderProducts(items) {
     img.src = imageUrl(first.image);
     img.onerror = () => { img.style.display = "none"; };
     imageWrap.appendChild(img);
+    const discountBadge = document.createElement("span");
+    discountBadge.className = "discount-badge";
+    discountBadge.hidden = true;
+    imageWrap.appendChild(discountBadge);
 
     const info = document.createElement("div");
     info.className = "product-info";
@@ -480,6 +485,10 @@ function renderProducts(items) {
 
     const price = document.createElement("div");
     price.className = "price";
+    const deliveryBadge = document.createElement("span");
+    deliveryBadge.className = "delivery-badge";
+    deliveryBadge.textContent = "FREE DELIVERY / ফ্রি ডেলিভারি";
+    deliveryBadge.hidden = true;
 
     const sizesWrap = document.createElement("div");
     sizesWrap.className = "available-sizes";
@@ -507,6 +516,11 @@ function renderProducts(items) {
       colourName.textContent = variant.colour || "Default";
       const sale = Number(variant.price || 0);
       const original = Number(variant.originalPrice || 0);
+      const discountPercent = original > sale && original > 0 ? Math.round((original - sale) / original * 100) : 0;
+      discountBadge.hidden = discountPercent <= 0;
+      discountBadge.textContent = discountPercent > 0 ? discountPercent + "% OFF" : "";
+      const freeDelivery = isFreeDelivery(variant);
+      deliveryBadge.hidden = !freeDelivery;
       price.innerHTML = "";
       if (original > sale) {
         const oldPrice = document.createElement("span");
@@ -572,7 +586,7 @@ function renderProducts(items) {
     quickView.textContent = "QUICK VIEW";
     quickView.onclick = () => openQuickView(name, variants[currentVariant]);
 
-    info.append(title, price, sizesWrap, colourSlider, actions, quickView);
+    info.append(title, price, deliveryBadge, sizesWrap, colourSlider, actions, quickView);
     card.append(imageWrap, info);
     productGrid.appendChild(card);
     updateCardVariant();
@@ -610,13 +624,16 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
 
   const product = selectedVariant();
   if (!product) {
-    statusBox.innerHTML = '<div class="error-message">অনুগ্রহ করে একটি প্রোডাক্ট নির্বাচন করুন।</div>';
+    statusBox.innerHTML = '<div class="error-message">Please select a product. / অনুগ্রহ করে একটি পণ্য নির্বাচন করুন।</div>';
     return;
   }
 
-  const phone = document.getElementById("phone").value.trim().replace(/\s/g, "");
+  // Convert Bangla digits to English digits before validating/saving.
+  const rawPhone = document.getElementById("phone").value.trim().replace(/\s/g, "");
+  const banglaDigits = "০১২৩৪৫৬৭৮৯";
+  const phone = rawPhone.replace(/[০-৯]/g, digit => banglaDigits.indexOf(digit));
   if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(phone)) {
-    statusBox.innerHTML = '<div class="error-message">সঠিক বাংলাদেশি মোবাইল নম্বর দিন।</div>';
+    statusBox.innerHTML = '<div class="error-message">Enter a valid Bangladesh phone number. / সঠিক বাংলাদেশি মোবাইল নম্বর দিন।</div>';
     return;
   }
 
@@ -640,8 +657,8 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
 
   const submitButton = document.getElementById("submitOrder");
   submitButton.disabled = true;
-  submitButton.textContent = "PLEASE WAIT…";
-  statusBox.textContent = "অর্ডার পাঠানো হচ্ছে…";
+  submitButton.textContent = "PLEASE WAIT… / অপেক্ষা করুন…";
+  statusBox.textContent = "Submitting order… / অর্ডার পাঠানো হচ্ছে…";
 
   try {
     await fetch(API_URL, {
@@ -650,17 +667,17 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
       headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify(data)
     });
-    statusBox.innerHTML = '<div class="success-message">আপনার অর্ডারের অনুরোধ পাঠানো হয়েছে।<br>প্রয়োজনে আমরা ফোনে যোগাযোগ করব।</div>';
+    statusBox.innerHTML = '<div class="success-message">Your order request has been submitted. / আপনার অর্ডারের অনুরোধ পাঠানো হয়েছে।<br>We will contact you if needed. / প্রয়োজনে আমরা ফোনে যোগাযোগ করব।</div>';
     event.target.reset();
     colourSelect.disabled = true;
-    colourSelect.innerHTML = '<option value="">প্রথমে প্রোডাক্ট নির্বাচন করুন</option>';
+    colourSelect.innerHTML = '<option value="">Select a product first / আগে পণ্য নির্বাচন করুন</option>';
     updateOrderSummary();
   } catch (error) {
     console.error("ROARAH order error:", error);
-    statusBox.innerHTML = '<div class="error-message">অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</div>';
+    statusBox.innerHTML = '<div class="error-message">Could not submit your order. Please try again. / অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</div>';
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "CONFIRM ORDER";
+    submitButton.textContent = "CONFIRM ORDER / অর্ডার নিশ্চিত করুন";
   }
 });
 
